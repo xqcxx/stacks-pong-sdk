@@ -2,6 +2,18 @@
   "name": "stacks-pong-sdk",
   "version": "1.0.0",
   "description": "TypeScript SDK for StacksPong - stake STX, settle matches, and track engagement",
+  "author": {
+    "name": "Praise Chinonso",
+    "email": "praisechinonso21@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xqcxx/stacks-pong-sdk.git"
+  },
+  "homepage": "https://github.com/xqcxx/stacks-pong-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/xqcxx/stacks-pong-sdk/issues"
+  },
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -17,12 +29,20 @@
     "README.md",
     "LICENSE"
   ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run test && npm run build"
+    "verify": "npm run typecheck && npm run test",
+    "prepublishOnly": "npm run verify && npm run build"
   },
   "keywords": [
     "stacks",
