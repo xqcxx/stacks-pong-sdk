@@ -1,0 +1,52 @@
+{
+  "name": "stacks-pong-sdk",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for StacksPong - stake STX, settle matches, and track engagement",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run test && npm run build"
+  },
+  "keywords": [
+    "stacks",
+    "clarity",
+    "stx",
+    "pong",
+    "staking",
+    "web3",
+    "gaming",
+    "sdk"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@stacks/transactions": "^7.0.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0"
+  },
+  "devDependencies": {
+    "@stacks/transactions": "^7.4.0",
+    "@types/node": "^24.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "packageManager": "pnpm@10.18.3"
+}
